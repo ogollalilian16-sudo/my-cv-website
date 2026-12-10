@@ -183,7 +183,18 @@ document.getElementById("contactForm").addEventListener("submit", function(event
         alert("Please enter your message!");
         return;
     }
+event.preventDefault();
 
+let mailtoLink = 
+"mailto:ogollalilian16@gmail.com"
+	+ "?subject=" +
+encodeURIComponent(subject)
+	+ "&body=" + encodeURIComponrnt(
+		"Name: " + name +
+		"\nEmail: " + email +
+		"\nMessage: " + message
+	);
+window.location.href = maitoLink;
 });
 </script>
 </body>
