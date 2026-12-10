@@ -103,15 +103,17 @@
 	<hr>
 	<h2>Contact Form</h2>
 	
-<form action="mailto:ogollalilian16@gmail.com"
-method="post" enctypt="text/plain">
+<form id="contactForm"
+action="mailto:ogollalilian16@gmail.com"
+method="post" enctype="text/plain"
+novalidate>
 	
 	<label>Enter your Name:</label><br>
 	<input type="text" name="name"
 required><br><br>
 	
 	<label>E-mail address:</label><br>
-	<input type="text" name="email"
+	<input type="email" name="email"
 required><br><br>
 
 	<label>Message Subject:</label><br>
@@ -142,5 +144,47 @@ required><br><br>
 	</nav>
 
 
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    let name = this.elements["name"].value.trim();
+    let email = this.elements["email"].value.trim();
+    let subject = this.elements["subject"].value.trim();
+    let message = this.elements["message"].value.trim();
+
+    if (name === "") {
+        event.preventDefault();
+        alert("Please enter your name!");
+        return;
+    }
+
+    if (email === "") {
+        event.preventDefault();
+        alert("Please enter your email address!");
+        return;
+    }
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        event.preventDefault();
+        alert("Please enter a valid email address!");
+        return;
+    }
+
+    if (subject === "") {
+        event.preventDefault();
+        alert("Please enter the message subject!");
+        return;
+    }
+
+    if (message === "") {
+        event.preventDefault();
+        alert("Please enter your message!");
+        return;
+    }
+
+});
+</script>
 </body>
 </html>
