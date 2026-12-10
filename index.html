@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <img src="IMG-20260823-WA0031.jpg" alt="My Photo"style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+    <img src="images/IMG-20260823-WA0031.jpg" alt="My Photo"style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
 	<hr>
     <nav>
         <a href="index.html">Home</a>
@@ -103,22 +103,22 @@
 	<hr>
 	<h2>Contact Form</h2>
 	
-<form id="contactForm" novalidate>
+ <form id="contactForm" onsubmit="return validateForm()" novalidate>
 	
 	<label>Enter your Name:</label><br>
-	<input type="text" name="name"
+	<input type="text" id="name" name="name">
 required><br><br>
 	
 	<label>E-mail address:</label><br>
-	<input type="email" name="email"
+	<input type="email" id="email" name="email">
 required><br><br>
 
 	<label>Message Subject:</label><br>
-	<input type="text" name="subject"
+	<input type="text" id="subject" name="subject">
 required><br><br>
 
 	<label>Enter your Message:</label><br>
-	<textarea name="messsage" rows="10" cols="50" required></textarea><br><br>
+	<textarea id="message" name="message" rows="10" cols="50" required></textarea><br><br>
 	
 	<input type="checkbox" name="copy"> E-mail a copy of this message to your own address.<br><br>
 	
@@ -139,60 +139,37 @@ required><br><br>
 		<a href="#contact">Contacts</a>
 		<a href="#hobbies">Hobbies</a>
 	</nav>
-
-
 <script>
-document.getElementById("contactForm").addEventListener("submit", function(event) {
+function validateForm() {
 
-    let name = this.elements["name"].value.trim();
-    let email = this.elements["email"].value.trim();
-    let subject = this.elements["subject"].value.trim();
-    let message = this.elements["message"].value.trim();
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
 
-    if (name === "") {
-        event.preventDefault();
-        alert("Please enter your name!");
-        return;
+    if (name == "") {
+        alert("Please enter your name");
+        return false;
     }
 
-    if (email === "") {
-        event.preventDefault();
-        alert("Please enter your email address!");
-        return;
+    if (email == "") {
+        alert("Please enter your email address");
+        return false;
     }
 
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        event.preventDefault();
-        alert("Please enter a valid email address!");
-        return;
+    if (subject == "") {
+        alert("Please enter the message subject");
+        return false;
     }
 
-    if (subject === "") {
-        event.preventDefault();
-        alert("Please enter the message subject!");
-        return;
+    if (message == "") {
+        alert("Please enter your message");
+        return false;
     }
 
-    if (message === "") {
-        event.preventDefault();
-        alert("Please enter your message!");
-        return;
-    }
-event.preventDefault();
-
-let mailtoLink = 
-"mailto:ogollalilian16@gmail.com"
-	+ "?subject=" +
-encodeURIComponent(subject)
-	+ "&body=" + encodeURIComponrnt(
-		"Name: " + name +
-		"\nEmail: " + email +
-		"\nMessage: " + message
-	);
-window.location.href = maitoLink;
-});
+    alert("Your form has been completed successfully!");
+    return true;
+}
 </script>
 </body>
 </html>
